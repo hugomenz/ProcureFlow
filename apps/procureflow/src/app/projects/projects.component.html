@@ -1,7 +1,64 @@
-<h2>Projects</h2>
-<mat-list>
-  <mat-list-item *ngFor="let project of projects">
-    <h3 matLine>{{ project.name }}</h3>
-    <p matLine>{{ project.description }} &ndash; Due {{ project.dueDate }}</p>
-  </mat-list-item>
-</mat-list>
+<div class="projects-page">
+  <div class="page-header">
+    <h2>Projects</h2>
+    <app-search-input
+      *ngIf="!loading && projects.length > 0"
+      placeholder="Search projects..."
+      ariaLabel="Search projects"
+      (search)="onSearch($event)">
+    </app-search-input>
+  </div>
+
+  <app-loading-spinner *ngIf="loading" message="Loading projects..."></app-loading-spinner>
+
+  <div *ngIf="!loading && error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Unable to load projects</p>
+    <button mat-button color="primary" (click)="loadProjects()">Retry</button>
+  </div>
+
+  <app-empty-state
+    *ngIf="!loading && !error && projects.length === 0"
+    icon="folder_open"
+    title="No Projects"
+    message="No projects have been created yet.">
+  </app-empty-state>
+
+  <app-empty-state
+    *ngIf="!loading && !error && projects.length > 0 && filteredProjects.length === 0"
+    icon="search_off"
+    title="No Results"
+    message="No projects match your search criteria.">
+  </app-empty-state>
+
+  <div class="projects-grid" *ngIf="!loading && !error && filteredProjects.length > 0">
+    <mat-card *ngFor="let project of filteredProjects" 
+              class="project-card"
+              (click)="openProject(project)"
+              (keydown.enter)="openProject(project)"
+              tabindex="0"
+              role="button"
+              [attr.aria-label]="'Open project ' + project.name">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="project-icon">folder</mat-icon>
+        <mat-card-title>{{ project.name }}</mat-card-title>
+        <mat-card-subtitle>{{ project.description }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="due-date" [ngClass]="getDueDateClass(project.dueDate)">
+          <mat-icon>event</mat-icon>
+          <span>Due: {{ project.dueDate | date:'mediumDate' }}</span>
+          <span class="days-badge">
+            {{ getDaysUntilDue(project.dueDate) }} days
+          </span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" (click)="openProject(project); $event.stopPropagation()">
+          <mat-icon>open_in_new</mat-icon>
+          View Details
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

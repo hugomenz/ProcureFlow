@@ -1,18 +1,70 @@
 /* Layout and theming for the root component. */
 
+.app-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.app-title {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
 .sidenav-container {
   height: calc(100vh - 64px);
-  margin-top: 64px; /* account for toolbar height */
+  margin-top: 64px;
 }
 
 .sidenav {
-  width: 200px;
+  width: 220px;
+  padding-top: 8px;
 }
 
 .content {
-  padding: 16px;
+  padding: 24px;
+  min-height: calc(100vh - 64px - 48px);
 }
 
 .spacer {
   flex: 1 1 auto;
+}
+
+.theme-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+}
+
+/* Navigation active state */
+.active-link {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  
+  mat-icon {
+    color: #3f51b5;
+  }
+}
+
+:host-context(.dark-theme) .active-link {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  
+  mat-icon {
+    color: #90caf9;
+  }
+}
+
+/* Snackbar styles */
+:host ::ng-deep {
+  .snackbar-success {
+    background-color: #4caf50;
+    color: white;
+  }
+  
+  .snackbar-error {
+    background-color: #f44336;
+    color: white;
+  }
 }

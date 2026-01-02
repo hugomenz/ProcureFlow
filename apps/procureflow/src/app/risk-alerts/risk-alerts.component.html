@@ -1,0 +1,71 @@
+<div class="risk-alerts-panel">
+  <div class="panel-header">
+    <mat-icon class="header-icon" color="warn">warning</mat-icon>
+    <h3>Risk Alerts</h3>
+    <span class="alert-count" *ngIf="!loading && alerts.length > 0">
+      {{ alerts.length }} item{{ alerts.length !== 1 ? 's' : '' }}
+    </span>
+  </div>
+
+  <app-loading-spinner *ngIf="loading" message="Checking for risks..."></app-loading-spinner>
+
+  <div *ngIf="!loading && error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Unable to load risk data</p>
+    <button mat-button color="primary" (click)="loadAlerts()">Retry</button>
+  </div>
+
+  <app-empty-state
+    *ngIf="!loading && !error && alerts.length === 0"
+    icon="check_circle"
+    title="No Risk Alerts"
+    message="All items are on track. No attention needed.">
+  </app-empty-state>
+
+  <div *ngIf="!loading && !error && alerts.length > 0" class="alerts-content">
+    <!-- Summary badges -->
+    <div class="severity-summary">
+      <span class="severity-badge high" *ngIf="highCount > 0">
+        <mat-icon>priority_high</mat-icon>
+        {{ highCount }} High
+      </span>
+      <span class="severity-badge medium" *ngIf="mediumCount > 0">
+        <mat-icon>schedule</mat-icon>
+        {{ mediumCount }} Medium
+      </span>
+      <span class="severity-badge low" *ngIf="lowCount > 0">
+        <mat-icon>info</mat-icon>
+        {{ lowCount }} Low
+      </span>
+    </div>
+
+    <!-- Alert list -->
+    <div class="alerts-list">
+      <mat-card *ngFor="let alert of alerts" 
+                class="alert-card"
+                [ngClass]="'severity-' + alert.severity">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="severity-icon">
+            {{ alert.severity === 'high' ? 'error' : alert.severity === 'medium' ? 'warning' : 'info' }}
+          </mat-icon>
+          <mat-card-title>{{ alert.item.code }}</mat-card-title>
+          <mat-card-subtitle>{{ alert.item.description }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="alert-reason">{{ alert.reason }}</p>
+          <div class="alert-details">
+            <span class="detail">
+              <mat-icon>business</mat-icon>
+              {{ alert.item.supplier }}
+            </span>
+            <span class="detail">
+              <mat-icon>inventory_2</mat-icon>
+              Qty: {{ alert.item.quantity }}
+            </span>
+            <app-status-chip [status]="alert.item.status"></app-status-chip>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

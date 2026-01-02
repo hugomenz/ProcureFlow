@@ -1,0 +1,203 @@
+<div class="project-detail" *ngIf="!loading && !error && project">
+  <!-- Header -->
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()" aria-label="Go back to projects">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-content">
+      <h1>{{ project.name }}</h1>
+      <p class="project-description">{{ project.description }}</p>
+    </div>
+    <div class="due-date">
+      <mat-icon>event</mat-icon>
+      <span>Due: {{ project.dueDate | date:'mediumDate' }}</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <mat-tab-group animationDuration="200ms">
+    <!-- BOM Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">list_alt</mat-icon>
+        BOM Items
+        <span class="badge" *ngIf="bomItems.length">{{ bomItems.length }}</span>
+      </ng-template>
+
+      <div class="tab-content">
+        <app-search-input
+          placeholder="Search BOM items..."
+          ariaLabel="Search BOM items"
+          (search)="onSearchBom($event)">
+        </app-search-input>
+
+        <app-loading-spinner *ngIf="bomLoading" message="Loading BOM items..."></app-loading-spinner>
+
+        <app-empty-state
+          *ngIf="!bomLoading && bomItems.length === 0"
+          icon="inventory_2"
+          title="No BOM Items"
+          message="This project has no bill of materials items.">
+        </app-empty-state>
+
+        <app-empty-state
+          *ngIf="!bomLoading && bomItems.length > 0 && filteredBomItems.length === 0"
+          icon="search_off"
+          title="No Results"
+          message="No items match your search criteria.">
+        </app-empty-state>
+
+        <table mat-table [dataSource]="filteredBomItems" *ngIf="!bomLoading && filteredBomItems.length > 0" class="bom-table">
+          <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef>Code</th>
+            <td mat-cell *matCellDef="let item">
+              <span class="item-code">{{ item.code }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let item">{{ item.description }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="quantity">
+            <th mat-header-cell *matHeaderCellDef>Qty</th>
+            <td mat-cell *matCellDef="let item">{{ item.quantity }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="leadTime">
+            <th mat-header-cell *matHeaderCellDef>Lead Time</th>
+            <td mat-cell *matCellDef="let item">
+              <span [class.critical-lead-time]="isLongLeadTime(item)">
+                {{ item.leadTimeWeeks }} weeks
+                <mat-icon *ngIf="isLongLeadTime(item)" 
+                          class="warning-icon"
+                          matTooltip="Long lead time - order early!">
+                  warning
+                </mat-icon>
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="supplier">
+            <th mat-header-cell *matHeaderCellDef>Supplier</th>
+            <td mat-cell *matCellDef="let item">{{ item.supplier }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let item">
+              <app-status-chip [status]="item.status"></app-status-chip>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedBomColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedBomColumns;"></tr>
+        </table>
+      </div>
+    </mat-tab>
+
+    <!-- Purchase Orders Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">shopping_cart</mat-icon>
+        Purchase Orders
+        <span class="badge" *ngIf="purchaseOrders.length">{{ purchaseOrders.length }}</span>
+      </ng-template>
+
+      <div class="tab-content">
+        <app-loading-spinner *ngIf="poLoading" message="Loading purchase orders..."></app-loading-spinner>
+
+        <app-empty-state
+          *ngIf="!poLoading && purchaseOrders.length === 0"
+          icon="shopping_cart"
+          title="No Purchase Orders"
+          message="No purchase orders have been created for this project.">
+        </app-empty-state>
+
+        <table mat-table [dataSource]="purchaseOrders" *ngIf="!poLoading && purchaseOrders.length > 0" class="po-table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>PO #</th>
+            <td mat-cell *matCellDef="let po">{{ po.id }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="supplier">
+            <th mat-header-cell *matHeaderCellDef>Supplier</th>
+            <td mat-cell *matCellDef="let po">{{ po.supplier }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="items">
+            <th mat-header-cell *matHeaderCellDef>Items</th>
+            <td mat-cell *matCellDef="let po">{{ getPoItemCount(po) }} units</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let po">
+              <app-status-chip [status]="po.status"></app-status-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="expectedDate">
+            <th mat-header-cell *matHeaderCellDef>Expected Date</th>
+            <td mat-cell *matCellDef="let po">{{ po.expectedDate | date:'mediumDate' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedPoColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedPoColumns;"></tr>
+        </table>
+      </div>
+    </mat-tab>
+
+    <!-- Receipts Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">receipt_long</mat-icon>
+        Receipts
+        <span class="badge" *ngIf="receipts.length">{{ receipts.length }}</span>
+      </ng-template>
+
+      <div class="tab-content">
+        <app-loading-spinner *ngIf="receiptsLoading" message="Loading receipts..."></app-loading-spinner>
+
+        <app-empty-state
+          *ngIf="!receiptsLoading && receipts.length === 0"
+          icon="receipt_long"
+          title="No Receipts"
+          message="No items have been received for this project yet.">
+        </app-empty-state>
+
+        <table mat-table [dataSource]="receipts" *ngIf="!receiptsLoading && receipts.length > 0" class="receipts-table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>Receipt #</th>
+            <td mat-cell *matCellDef="let receipt">{{ receipt.id }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let receipt">{{ receipt.date | date:'mediumDate' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="items">
+            <th mat-header-cell *matHeaderCellDef>Items Received</th>
+            <td mat-cell *matCellDef="let receipt">{{ getReceiptItemCount(receipt) }} units</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedReceiptColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedReceiptColumns;"></tr>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+<!-- Loading State -->
+<app-loading-spinner *ngIf="loading" message="Loading project..."></app-loading-spinner>
+
+<!-- Error State -->
+<div *ngIf="!loading && error" class="error-container">
+  <mat-icon>error_outline</mat-icon>
+  <h2>Project Not Found</h2>
+  <p>The requested project could not be loaded.</p>
+  <button mat-raised-button color="primary" (click)="goBack()">Back to Projects</button>
+</div>
