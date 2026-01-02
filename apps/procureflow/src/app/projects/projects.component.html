@@ -1,0 +1,7 @@
+<h2>Projects</h2>
+<mat-list>
+  <mat-list-item *ngFor="let project of projects">
+    <h3 matLine>{{ project.name }}</h3>
+    <p matLine>{{ project.description }} &ndash; Due {{ project.dueDate }}</p>
+  </mat-list-item>
+</mat-list>

@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Machine X",
+      "description": "Large custom machine",
+      "dueDate": "2026-04-01"
+    },
+    {
+      "id": 2,
+      "name": "Machine Y",
+      "description": "Compact assembly line",
+      "dueDate": "2026-06-15"
+    }
+  ],
+  "bomItems": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "code": "BRG6205",
+      "description": "Rodamiento 6205",
+      "quantity": 12,
+      "leadTimeWeeks": 6,
+      "supplier": "SKF",
+      "status": "Pending"
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "code": "SHAFT100",
+      "description": "Precision Shaft 100mm",
+      "quantity": 4,
+      "leadTimeWeeks": 3,
+      "supplier": "Misumi",
+      "status": "Ordered"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "supplier": "SKF",
+      "items": [
+        { "bomItemId": 1, "quantity": 12 }
+      ],
+      "status": "Ordered",
+      "expectedDate": "2026-02-15"
+    }
+  ],
+  "receipts": [
+    {
+      "id": 1,
+      "purchaseOrderId": 1,
+      "itemReceipts": [
+        { "bomItemId": 1, "quantity": 6 }
+      ],
+      "date": "2026-01-15"
+    }
+  ]
+}

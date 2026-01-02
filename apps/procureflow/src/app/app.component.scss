@@ -1,0 +1,18 @@
+/* Layout and theming for the root component. */
+
+.sidenav-container {
+  height: calc(100vh - 64px);
+  margin-top: 64px; /* account for toolbar height */
+}
+
+.sidenav {
+  width: 200px;
+}
+
+.content {
+  padding: 16px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

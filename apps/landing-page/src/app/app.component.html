@@ -1,0 +1,45 @@
+<mat-toolbar color="primary">
+  <span>{{ title }}</span>
+  <span class="spacer"></span>
+  <mat-slide-toggle (change)="toggleTheme()" [checked]="isDarkTheme" color="accent">
+    Dark
+  </mat-slide-toggle>
+</mat-toolbar>
+
+<div class="hero">
+  <h1>Streamline Your Procurement Process</h1>
+  <p>
+    ProcureFlow gives you full control over your bills of materials, purchase
+    orders and deliveries. Prevent delays by getting alerted before critical
+    components become a bottleneck.
+  </p>
+  <button mat-raised-button color="accent">Request a Demo</button>
+</div>
+
+<div class="features">
+  <mat-card>
+    <mat-card-title>BOM Control</mat-card-title>
+    <mat-card-content>
+      Keep a single source of truth for your bills of materials with revisions,
+      quantities and suppliers at a glance.
+    </mat-card-content>
+  </mat-card>
+  <mat-card>
+    <mat-card-title>Alerts & Tracking</mat-card-title>
+    <mat-card-content>
+      Detect missing or long-lead items automatically and receive alerts before
+      they put your project at risk.
+    </mat-card-content>
+  </mat-card>
+  <mat-card>
+    <mat-card-title>Seamless Integration</mat-card-title>
+    <mat-card-content>
+      Works alongside your existing folders, spreadsheets and tools to minimise
+      disruption and accelerate adoption.
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<footer>
+  <p>&copy; 2026 ProcureFlow. All rights reserved.</p>
+</footer>
