@@ -1,6 +1,24 @@
-<h2>Welcome to ProcureFlow</h2>
-<p>
-  Streamline your custom machine projects by managing bills of materials (BOM),
-  purchase orders, and deliveries in one place. Avoid costly delays by
-  receiving automatic alerts for long-lead items and outstanding orders.
-</p>
+<div class="home-page">
+  <div class="welcome-section">
+    <h1>Welcome to ProcureFlow</h1>
+    <p class="subtitle">
+      Streamline your custom machine projects by managing bills of materials (BOM),
+      purchase orders, and deliveries in one place. Avoid costly delays by
+      receiving automatic alerts for long-lead items and outstanding orders.
+    </p>
+  </div>
+
+  <!-- Risk Alerts Panel -->
+  <app-risk-alerts></app-risk-alerts>
+
+  <!-- Quick Links -->
+  <div class="quick-links">
+    <h3>Quick Actions</h3>
+    <div class="links-grid">
+      <a mat-stroked-button routerLink="/projects" class="quick-link">
+        <mat-icon>folder</mat-icon>
+        <span>View Projects</span>
+      </a>
+    </div>
+  </div>
+</div>

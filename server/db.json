@@ -33,6 +33,46 @@
       "leadTimeWeeks": 3,
       "supplier": "Misumi",
       "status": "Ordered"
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "code": "MTR500W",
+      "description": "Servo Motor 500W",
+      "quantity": 2,
+      "leadTimeWeeks": 8,
+      "supplier": "Siemens",
+      "status": "Pending"
+    },
+    {
+      "id": 4,
+      "projectId": 1,
+      "code": "BELT-XL",
+      "description": "Timing Belt XL Series",
+      "quantity": 6,
+      "leadTimeWeeks": 2,
+      "supplier": "Gates",
+      "status": "Received"
+    },
+    {
+      "id": 5,
+      "projectId": 2,
+      "code": "PLC-S7",
+      "description": "Siemens S7-1200 PLC",
+      "quantity": 1,
+      "leadTimeWeeks": 4,
+      "supplier": "Siemens",
+      "status": "Requested"
+    },
+    {
+      "id": 6,
+      "projectId": 2,
+      "code": "SENS-PRX",
+      "description": "Proximity Sensor M18",
+      "quantity": 8,
+      "leadTimeWeeks": 2,
+      "supplier": "Omron",
+      "status": "Pending"
     }
   ],
   "purchaseOrders": [
@@ -45,6 +85,16 @@
       ],
       "status": "Ordered",
       "expectedDate": "2026-02-15"
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "supplier": "Gates",
+      "items": [
+        { "bomItemId": 4, "quantity": 6 }
+      ],
+      "status": "Received",
+      "expectedDate": "2026-01-10"
     }
   ],
   "receipts": [
@@ -55,6 +105,14 @@
         { "bomItemId": 1, "quantity": 6 }
       ],
       "date": "2026-01-15"
+    },
+    {
+      "id": 2,
+      "purchaseOrderId": 2,
+      "itemReceipts": [
+        { "bomItemId": 4, "quantity": 6 }
+      ],
+      "date": "2026-01-10"
     }
   ]
 }
